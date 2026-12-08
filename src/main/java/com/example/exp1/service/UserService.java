@@ -43,4 +43,10 @@ public class UserService {
     public boolean delete(Long id) {
         return userMapper.deleteById(id) > 0;
     }
+
+    // AI-assisted
+    /** Total number of users. */
+    public long count() {
+        return userMapper.count();
+    }
 }

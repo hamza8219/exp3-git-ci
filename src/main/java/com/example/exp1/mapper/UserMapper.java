@@ -27,4 +27,8 @@ public interface UserMapper {
 
     @Delete("DELETE FROM `user` WHERE id = #{id}")
     int deleteById(Long id);
+
+    // AI-assisted
+    @Select("SELECT COUNT(*) FROM `user`")
+    long count();
 }
