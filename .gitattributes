@@ -1,0 +1,4 @@
+# Keep line endings stable on Windows and Linux (the CI runs on Linux)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
