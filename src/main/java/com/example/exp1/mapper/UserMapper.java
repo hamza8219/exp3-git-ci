@@ -30,6 +30,10 @@ public interface UserMapper {
     int deleteById(Long id);
 
     // AI-assisted
+    @Select("SELECT COUNT(*) FROM `user`")
+    long count();
+
+    // AI-assisted
     @Select("SELECT id, username, email, age, create_time FROM `user` "
             + "WHERE username LIKE CONCAT('%', #{keyword}, '%') ORDER BY id")
     List<User> searchByUsername(@Param("keyword") String keyword);
