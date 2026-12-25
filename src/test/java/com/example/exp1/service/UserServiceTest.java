@@ -32,7 +32,7 @@ class UserServiceTest {
         u.setUsername("alice");
         when(userMapper.selectById(1L)).thenReturn(u);
 
-        assertEquals("alice", userService.getById(1L).getUsername());
+        assertEquals("bob", userService.getById(1L).getUsername());
     }
 
     @Test
