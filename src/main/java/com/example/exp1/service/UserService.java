@@ -43,4 +43,13 @@ public class UserService {
     public boolean delete(Long id) {
         return userMapper.deleteById(id) > 0;
     }
+
+    // AI-assisted
+    /** Users whose username contains the keyword; a blank keyword returns every user. */
+    public List<User> searchByUsername(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            return list();
+        }
+        return userMapper.searchByUsername(keyword.trim());
+    }
 }
