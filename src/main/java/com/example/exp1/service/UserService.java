@@ -49,4 +49,13 @@ public class UserService {
     public long count() {
         return userMapper.count();
     }
+
+    // AI-assisted
+    /** Users whose username contains the keyword; a blank keyword returns every user. */
+    public List<User> searchByUsername(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            return list();
+        }
+        return userMapper.searchByUsername(keyword.trim());
+    }
 }

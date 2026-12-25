@@ -4,6 +4,7 @@ import com.example.exp1.entity.User;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Options;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 
@@ -31,4 +32,9 @@ public interface UserMapper {
     // AI-assisted
     @Select("SELECT COUNT(*) FROM `user`")
     long count();
+
+    // AI-assisted
+    @Select("SELECT id, username, email, age, create_time FROM `user` "
+            + "WHERE username LIKE CONCAT('%', #{keyword}, '%') ORDER BY id")
+    List<User> searchByUsername(@Param("keyword") String keyword);
 }
